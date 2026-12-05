@@ -1,0 +1,20 @@
+ci:
+  profiles:
+    check:
+      description: Run local vet and golangci-lint
+      timeout: 10m
+      steps:
+        - name: vet
+          run: make vet
+        - name: lint
+          run: make lint
+          depends_on: [vet]
+    github-test:
+      description: Build the packages and run race tests with coverage
+      timeout: 15m
+      steps:
+        - name: build
+          run: go build -v ./...
+        - name: race-tests
+          run: go test -v -race -coverprofile=coverage.out ./...
+          depends_on: [build]

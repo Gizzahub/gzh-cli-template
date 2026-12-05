@@ -34,8 +34,8 @@ vet: ## Run go vet
 quality: fmt lint test format-md-check mdformat-install-test markdown-selector-test release-dry-guard-test ## Run all quality checks (fmt + lint + test + Markdown contract)
 	@echo "✅ All quality checks passed"
 
-check: vet lint ## Quick check (vet + lint, no tests)
-	@echo "✅ Quick checks passed"
+check: ## Quick check (vet + lint, no tests)
+	dva ci check
 
 # ==============================================================================
 # Diff-Aware Checks (faster for incremental development)
