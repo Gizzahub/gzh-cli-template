@@ -53,6 +53,13 @@ if [[ ! "$PROJECT_NAME" =~ ^[a-z][a-z0-9-]*$ ]]; then
 	error "Project name must start with lowercase letter and contain only lowercase letters, numbers, and hyphens"
 fi
 
+# engineering.json uses the binary name as a component id, which the contract
+# limits to 63 characters. "gz-" takes three of them.
+MAX_PROJECT_NAME_LENGTH=60
+if [ "${#PROJECT_NAME}" -gt "$MAX_PROJECT_NAME_LENGTH" ]; then
+	error "Project name must be at most ${MAX_PROJECT_NAME_LENGTH} characters (got ${#PROJECT_NAME})"
+fi
+
 # Preflight: required tools and template layout (fail before mutating anything)
 command -v sed >/dev/null 2>&1 || error "sed is required"
 command -v find >/dev/null 2>&1 || error "find is required"

@@ -164,7 +164,15 @@ jobs:
       - name: Run init-project.sh
         run: |
           set -euo pipefail
+          # 61 characters make the component id longer than the contract allows
+          too_long=$(printf 'a%.0s' {1..61})
+          if bash scripts/init-project.sh "$too_long"; then
+            echo "init-project.sh accepted a ${#too_long}-character name"
+            exit 1
+          fi
+          test -d cmd/__PROJECT_NAME__
           bash scripts/init-project.sh mytool
+          grep -q '"id": "gz-mytool"' engineering.json
           test -d cmd/mytool
           grep -q 'module github.com/gizzahub/gzh-cli-mytool' go.mod
           # placeholder may remain only inside init-project.sh itself
