@@ -117,6 +117,13 @@ info "Updating go.mod..."
 # After placeholder rewrite, module line may already be gzh-cli-<name>; force final module path
 sed_inplace "s|^module .*|module ${MODULE_PATH}|g" go.mod
 
+# The template declares itself as gz-template: component ids cannot hold the placeholder
+if [ -f "engineering.json" ]; then
+	info "Updating engineering.json..."
+	sed_inplace "s/\"id\": \"gz-template\"/\"id\": \"${BINARY_NAME}\"/" engineering.json
+	grep -q "\"id\": \"${BINARY_NAME}\"" engineering.json || error "engineering.json component id was not updated"
+fi
+
 # Update scripts
 info "Updating scripts..."
 if [ -f "scripts/install.sh" ]; then
