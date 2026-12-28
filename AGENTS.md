@@ -24,7 +24,7 @@ profile requires CE and checks resolved documentation references locally.
 
 **Binary**: `gz-__PROJECT_NAME__`
 **Module**: `github.com/gizzahub/gzh-cli-__PROJECT_NAME__`
-**Go Version**: 1.24+
+**Go Version**: Use the `go` and `toolchain` directives in [go.mod](go.mod).
 **Architecture**: Standard CLI (Cobra-based)
 
 ### Core Principles
