@@ -9,9 +9,10 @@ ci:
     lint:
       run: "make lint"
     build:
-      run: "go build -v ./..."
+      run: "go build -v ./... ./cmd/__PROJECT_NAME__"
     race-tests:
-      run: "go test -v -race -coverprofile=coverage.out ./..."
+      # Go excludes underscore-prefixed directories from ./... before initialization.
+      run: "go test -v -race -coverprofile=coverage.out ./... ./cmd/__PROJECT_NAME__"
     staged-diff:
       run: "git diff --cached --check"
   dev:

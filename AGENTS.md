@@ -16,7 +16,7 @@ This file provides LLM-optimized guidance for Claude Code when working with this
 
 ______________________________________________________________________
 
-Use [the CI declaration](dva.yml) and `dva ci --list --json` to choose a gate.
+Use [the CI declaration](dva.yml) and `dva ci --list` to choose a gate.
 Follow `quality:verification-workflow` for evidence. The optional `dva ci context`
 profile requires CE and checks resolved documentation references locally.
 
@@ -67,6 +67,10 @@ ______________________________________________________________________
 | ------------ | -------------------------------- | ------------------------ |
 | Common Rules | `cmd/AGENTS_COMMON.md`           | Project-wide conventions |
 | CLI Module   | `cmd/__PROJECT_NAME__/AGENTS.md` | CLI-specific rules       |
+
+Follow the [CLI module guide](cmd/__PROJECT_NAME__/AGENTS.md) for output policy
+registration. Check the [output examples](docs/10-getting-started/11-quick-start.md)
+before updating command examples, scripts or hooks.
 
 ______________________________________________________________________
 

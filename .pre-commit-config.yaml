@@ -30,7 +30,8 @@ repos:
     rev: v2.15.0
     hooks:
       - id: golangci-lint
-        args: ['--timeout=5m']
+        args: ['--timeout=5m', './...', './cmd/__PROJECT_NAME__']
+        pass_filenames: false
 
   # Local hooks for differential checks
   - repo: local

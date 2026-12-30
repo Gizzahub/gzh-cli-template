@@ -14,19 +14,10 @@
 1. Add tests
 1. Document in `docs/30-features/`
 
-## Feature Template
+## Command Template
 
-```go
-var myCmd = &cobra.Command{
-    Use:   "mycommand",
-    Short: "Brief description",
-    Long:  `Detailed description...`,
-    RunE: func(cmd *cobra.Command, args []string) error {
-        // Implementation
-        return nil
-    },
-}
-```
+Use the [command registration example](../../cmd/__PROJECT_NAME__/AGENTS.md#adding-new-commands)
+and the [output contract tests](../../cmd/__PROJECT_NAME__/output_test.go).
 
 ## See Also
 

@@ -30,7 +30,7 @@ jobs:
         uses: golangci/golangci-lint-action@v9
         with:
           version: v2.15.0
-          args: --timeout=5m
+          args: --timeout=5m ./... ./cmd/__PROJECT_NAME__
 
   # Build and test across multiple OS (conditional matrix)
   build:
@@ -69,14 +69,14 @@ jobs:
 
       - name: Build
         if: runner.os == 'Windows'
-        run: go build -v ./...
+        run: go build -v ./... ./cmd/__PROJECT_NAME__
 
       - name: Test
         if: runner.os == 'Windows'
         # Work around golang/go#72015: PowerShell can parse the extension in
         # -coverprofile=coverage.out as a separate `.out` package argument.
         shell: bash
-        run: go test -v -race -coverprofile=coverage.out ./...
+        run: go test -v -race -coverprofile=coverage.out ./... ./cmd/__PROJECT_NAME__
 
       - name: Install pinned DVA on Unix
         if: runner.os != 'Windows'
@@ -114,8 +114,8 @@ jobs:
 
       - name: Verify all packages compile
         run: |
-          go build ./...
-          go vet ./...
+          go build ./... ./cmd/__PROJECT_NAME__
+          go vet ./... ./cmd/__PROJECT_NAME__
 
   # Security scanning
   security:

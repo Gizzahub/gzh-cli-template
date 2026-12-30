@@ -60,8 +60,11 @@ export GZ___PROJECT_NAME___LOG_LEVEL=debug
 CLI flags override all other configuration:
 
 ```bash
-gz-__PROJECT_NAME__ --debug --verbose --log-level=debug
+gz-__PROJECT_NAME__ version --debug --verbose
 ```
+
+See [CLI output](../10-getting-started/11-quick-start.md#cli-output) for
+result formats and agent defaults.
 
 ## Configuration Priority
 

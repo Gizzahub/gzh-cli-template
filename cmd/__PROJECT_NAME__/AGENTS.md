@@ -19,27 +19,40 @@ ______________________________________________________________________
 ### Root Command (`root.go`)
 
 - Defines the root Cobra command
-- Registers all subcommands in `init()`
-- Handles global flags (--verbose, etc.)
+- Constructs a fresh command tree in `newRootCommand()`
+- Registers global diagnostics with `cli.AddGlobalV2Flags`
+- Declares text help and Cobra completion, then validates the tree before dispatch
 
 ### Adding New Commands
 
 1. Create `{command}.go` file
-1. Define command variable:
+
+1. Construct the command and declare its output policy together:
+
    ```go
-   var myCmd = &cobra.Command{
-       Use:   "mycommand",
-       Short: "Brief description",
-       Long:  `Detailed description...`,
-       RunE: func(cmd *cobra.Command, args []string) error {
-           // Implementation
-           return nil
-       },
+   func newStatusCommand() *cobra.Command {
+       var flags cli.OutputV2Flags
+       cmd := &cobra.Command{
+           Use:   "status",
+           Short: "Show status",
+           Args:  cobra.NoArgs,
+           RunE: func(cmd *cobra.Command, _ []string) error {
+               options, err := flags.Resolve()
+               if err != nil {
+                   return err
+               }
+               return cli.NewOutput().SetWriter(cmd.OutOrStdout()).SetOptions(options).Print("ready")
+           },
+       }
+       cli.AddOutputV2Flags(cmd, &flags)
+       return cmd
    }
    ```
-1. Register in `init()` of root.go:
+
+1. Register it in `newRootCommand()` before `cli.DeclareCobraBuiltins(root)`:
+
    ```go
-   rootCmd.AddCommand(myCmd)
+   root.AddCommand(newStatusCommand())
    ```
 
 ______________________________________________________________________
@@ -48,12 +61,10 @@ ______________________________________________________________________
 
 ### Flag Handling
 
-```go
-func init() {
-    myCmd.Flags().StringP("output", "o", "", "Output file path")
-    myCmd.Flags().BoolP("verbose", "v", false, "Verbose output")
-}
-```
+Use `cli.DeclareTextOutput(cmd)` for text-only commands. Declare each command,
+including hidden commands and command groups. Aliases share their command's
+policy. Give file destinations distinct names such as `--output-file`. Keep
+global diagnostics on the root and reject invalid options before side effects.
 
 ### Error Handling
 
@@ -63,29 +74,27 @@ func init() {
 
 ### Output
 
-- Use `fmt.Println` for normal output
-- Use `fmt.Fprintln(os.Stderr, ...)` for errors
-- Consider structured output (JSON) with --output flag
+- Use `cmd.OutOrStdout()` for the result and `cmd.ErrOrStderr()` for diagnostics.
+- Select a supported format and layout through the shared output API. See the
+  [quick start](../../docs/10-getting-started/11-quick-start.md) for examples.
+- Preserve arguments after `--` when delegating to another program.
 
 ______________________________________________________________________
 
 ## Testing
 
-```go
-func TestMyCommand(t *testing.T) {
-    // Test command execution
-    cmd := rootCmd
-    cmd.SetArgs([]string{"mycommand", "--flag", "value"})
-    err := cmd.Execute()
-    assert.NoError(t, err)
-}
-```
+The [output tests](output_test.go) walk the actual command tree and exercise
+the CLI in a separate process. Extend them for new output formats and commands.
+The `github-test` profile and `make test` explicitly include this command package
+because Go skips directories beginning with an underscore in `./...`. Use the
+declared DVA profiles for development checks.
 
 ______________________________________________________________________
 
 ## Dependencies
 
 - `github.com/spf13/cobra` - CLI framework
+- `github.com/gizzahub/gzh-cli-core/cli` - output and diagnostics
 - Internal packages from `internal/`
 - Public APIs from `pkg/`
 

@@ -40,7 +40,7 @@ func TestCommandBuilder(t *testing.T) {
 	cmd := NewCommandBuilder().
 		WithArgs("subcommand", "arg1").
 		WithFlag("verbose", "").
-		WithFlag("output", "file.txt").
+		WithFlag("output", "json").
 		WithEnv("DEBUG", "1").
 		WithStdin("input data")
 
@@ -59,7 +59,7 @@ func TestCommandBuilder(t *testing.T) {
 		if arg == "--verbose" {
 			hasVerbose = true
 		}
-		if arg == "--output" && i+1 < len(args) && args[i+1] == "file.txt" {
+		if arg == "--output" && i+1 < len(args) && args[i+1] == "json" {
 			hasOutput = true
 		}
 	}

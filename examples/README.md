@@ -16,17 +16,15 @@ gz-__PROJECT_NAME__ hello
 gz-__PROJECT_NAME__ hello World
 ```
 
-## Configuration
+## Output
 
-Example configuration file (`config.yaml`):
-
-```yaml
-# gz-__PROJECT_NAME__ configuration
-verbose: false
-output: json
-
-# Add your configuration options here
+```bash
+gz-__PROJECT_NAME__ hello --llm
+gz-__PROJECT_NAME__ version --json
 ```
+
+See the [CLI output guide](../docs/10-getting-started/11-quick-start.md#cli-output)
+for supported combinations.
 
 ## Integration Examples
 

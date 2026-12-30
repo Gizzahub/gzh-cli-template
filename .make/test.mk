@@ -3,13 +3,16 @@
 
 .PHONY: test test-unit test-integration test-coverage test-verbose bench
 
+# Go's ./... skips the underscore-prefixed template command directory.
+TEST_PACKAGES := ./... $(MAIN_PKG)
+
 test: ## Run all tests with race detection
 	@echo "Running tests..."
-	$(GOTEST) $(RACE_FLAG) -timeout $(TEST_TIMEOUT) -coverprofile=$(COVERAGE_OUT) ./...
+	$(GOTEST) $(RACE_FLAG) -timeout $(TEST_TIMEOUT) -coverprofile=$(COVERAGE_OUT) $(TEST_PACKAGES)
 
 test-unit: ## Run unit tests only (skip integration)
 	@echo "Running unit tests..."
-	$(GOTEST) -v -short -timeout $(TEST_TIMEOUT) ./...
+	$(GOTEST) -v -short -timeout $(TEST_TIMEOUT) $(TEST_PACKAGES)
 
 test-integration: ## Run integration tests only
 	@echo "Running integration tests..."
@@ -23,7 +26,7 @@ test-coverage: test ## Generate HTML coverage report
 
 test-verbose: ## Run tests with verbose output
 	@echo "Running tests (verbose)..."
-	$(GOTEST) -v $(RACE_FLAG) -timeout $(TEST_TIMEOUT) ./...
+	$(GOTEST) -v $(RACE_FLAG) -timeout $(TEST_TIMEOUT) $(TEST_PACKAGES)
 
 bench: ## Run benchmarks
 	@echo "Running benchmarks..."

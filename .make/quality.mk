@@ -12,7 +12,7 @@
 lint: ## Run golangci-lint
 	@echo "Running golangci-lint..."
 	@if command -v golangci-lint >/dev/null 2>&1; then \
-		golangci-lint run ./...; \
+		golangci-lint run ./... $(MAIN_PKG); \
 	else \
 		echo "⚠️  golangci-lint not installed. Run: make install-tools" >&2; \
 		exit 1; \
@@ -29,7 +29,7 @@ fmt: ## Format code with gofmt and gofumpt
 
 vet: ## Run go vet
 	@echo "Running go vet..."
-	$(GOVET) ./...
+	$(GOVET) ./... $(MAIN_PKG)
 
 quality: fmt lint test format-md-check mdformat-install-test markdown-selector-test release-dry-guard-test ## Run all quality checks (fmt + lint + test + Markdown contract)
 	@echo "✅ All quality checks passed"
@@ -52,7 +52,7 @@ fmt-diff: ## Format only changed Go files
 lint-diff: ## Lint only changed Go files
 	@echo "Linting changed files..."
 	@if command -v golangci-lint >/dev/null 2>&1; then \
-		golangci-lint run --new-from-rev=HEAD~1 ./...; \
+		golangci-lint run --new-from-rev=HEAD~1 ./... $(MAIN_PKG); \
 	else \
 		echo "⚠️  golangci-lint not installed"; \
 	fi
@@ -65,9 +65,9 @@ fmt-check: ## Check if code is formatted (for CI)
 lint-check: ## Run lint without fixing (for CI)
 	@echo "Checking lint..."
 	@if command -v golangci-lint >/dev/null 2>&1; then \
-		golangci-lint run ./...; \
+		golangci-lint run ./... $(MAIN_PKG); \
 	else \
-		$(GOVET) ./...; \
+		$(GOVET) ./... $(MAIN_PKG); \
 	fi
 
 # ==============================================================================
