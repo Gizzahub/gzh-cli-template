@@ -1,6 +1,6 @@
 github.com/creack/pty v1.1.9/go.mod h1:oKZEueFk5CKHvIhNR5MUki03XCEU+Q6VDXinZuGJ33E=
-github.com/gizzahub/gzh-cli-core v0.1.1-0.20261230111327-fc13b267eb0b h1:Q8oaR885yn+PxmOYfQ71V+JiM5TZ4GBVn+YBMCvAsLw=
-github.com/gizzahub/gzh-cli-core v0.1.1-0.20261230111327-fc13b267eb0b/go.mod h1:QUR01bTfVVv0ieLoUeNGUtEDDIdrriEok0413Ocxrfc=
+github.com/gizzahub/gzh-cli-core v0.1.1-0.20261230111842-e050504326de h1:Ldu2sm/xG3MEAJKIiBnXWT+hvGliysa+b+L927d3XlE=
+github.com/gizzahub/gzh-cli-core v0.1.1-0.20261230111842-e050504326de/go.mod h1:QUR01bTfVVv0ieLoUeNGUtEDDIdrriEok0413Ocxrfc=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=

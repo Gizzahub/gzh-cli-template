@@ -5,7 +5,7 @@ go 1.26
 toolchain go1.27.5
 
 require (
-	github.com/gizzahub/gzh-cli-core v0.1.1-0.20261230111327-fc13b267eb0b
+	github.com/gizzahub/gzh-cli-core v0.1.1-0.20261230111842-e050504326de
 	github.com/spf13/cobra v1.10.2
 )
 
